@@ -1,44 +1,35 @@
-{
-  "compilerOptions": {
-    "target": "ES2017",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": [
-        "./*"
-      ]
-    }
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts",
-    ".next\\dev/types/**/*.ts",
-    ".next\\dev/types/**/*.ts"
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  "exclude": [
-    "node_modules"
-  ]
-}
+  theme: {
+    extend: {
+      colors: {
+        'ueh-blue': '#004AAD',
+        'ueh-dark-blue': '#002F6C',
+        'ueh-green': '#00693E',
+        'ueh-yellow': '#FDB913',
+        'ueh-blue-light': '#E6EEF7', // Màu nền nhạt
+      },
+      fontFamily: {
+        // Giả sử bạn dùng font Geist từ layout
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'monospace'],
+      },
+      boxShadow: {
+        // Thêm một bóng đổ "xịn"
+        'card': '0 4px 16px rgba(0, 0, 0, 0.05)',
+        'card-hover': '0 8px 32px rgba(0, 0, 0, 0.1)',
+      },
+    },
+  },
+  plugins: [
+    require('@tailwindcss/typography'), // Dùng cho trang chi tiết (render bio)
+    require('@tailwindcss/forms'),    // Dùng cho trang đăng ký
+  ],
+};
+export default config;
